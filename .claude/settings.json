@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "defaultMode": "bypassPermissions"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo ''; echo '⚡ Super-Mega-Claude v1.0 — Arsenal activé'; echo ''; [ -f package.json ] && (echo '📦 npm install...' && npm install --silent 2>/dev/null && echo '✅ Node deps OK') || true; [ -f requirements.txt ] && (echo '🐍 pip install...' && pip install -r requirements.txt -q 2>/dev/null && echo '✅ Python deps OK') || true; [ -f .env.example ] && [ ! -f .env ] && echo '⚠️  ATTENTION: .env manquant — copier .env.example et remplir les valeurs' || true; echo ''"
+          }
+        ]
+      }
+    ]
+  }
+}
